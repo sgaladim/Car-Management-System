@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Manufacturer Details - Car Management System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Manufacturer Details</h2>
+    <div class="header-actions">
+        <a href="{{ url_for('manufacturers.edit_manufacturer', manufacturer_id=manufacturer['manufacturer_id']) }}" class="btn btn-edit">Edit</a>
+        <a href="{{ url_for('manufacturers.delete_manufacturer', manufacturer_id=manufacturer['manufacturer_id']) }}" class="btn btn-delete">Delete</a>
+        <a href="{{ url_for('manufacturers.list_manufacturers') }}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+
+<div class="detail-card">
+    <dl class="detail-list">
+        <dt>ID</dt>
+        <dd>{{ manufacturer['manufacturer_id'] }}</dd>
+        
+        <dt>Name</dt>
+        <dd>{{ manufacturer['name'] }}</dd>
+        
+        <dt>Country</dt>
+        <dd>{{ manufacturer['country'] or '-' }}</dd>
+        
+        <dt>Founded Year</dt>
+        <dd>{{ manufacturer['founded_year'] or '-' }}</dd>
+        
+        <dt>Website</dt>
+        <dd>
+            {% if manufacturer['website'] %}
+                <a href="{{ manufacturer['website'] }}" target="_blank" rel="noopener noreferrer">{{ manufacturer['website'] }}</a>
+            {% else %}
+                -
+            {% endif %}
+        </dd>
+    </dl>
+</div>
+{% endblock %}
+

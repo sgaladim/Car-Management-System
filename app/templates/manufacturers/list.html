@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Manufacturers - Car Management System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Manufacturers</h2>
+    <a href="{{ url_for('manufacturers.create_manufacturer') }}" class="btn btn-primary">Add New Manufacturer</a>
+</div>
+
+{% if manufacturers %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Country</th>
+                <th>Founded Year</th>
+                <th>Website</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for manufacturer in manufacturers %}
+            <tr>
+                <td>{{ manufacturer['manufacturer_id'] }}</td>
+                <td>{{ manufacturer['name'] }}</td>
+                <td>{{ manufacturer['country'] or '-' }}</td>
+                <td>{{ manufacturer['founded_year'] or '-' }}</td>
+                <td>
+                    {% if manufacturer['website'] %}
+                        <a href="{{ manufacturer['website'] }}" target="_blank" rel="noopener noreferrer">{{ manufacturer['website'] }}</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td class="actions">
+                    <a href="{{ url_for('manufacturers.detail_manufacturer', manufacturer_id=manufacturer['manufacturer_id']) }}" class="btn btn-sm btn-view">View</a>
+                    <a href="{{ url_for('manufacturers.edit_manufacturer', manufacturer_id=manufacturer['manufacturer_id']) }}" class="btn btn-sm btn-edit">Edit</a>
+                    <a href="{{ url_for('manufacturers.delete_manufacturer', manufacturer_id=manufacturer['manufacturer_id']) }}" class="btn btn-sm btn-delete">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p class="no-data">No manufacturers found.</p>
+{% endif %}
+{% endblock %}
+

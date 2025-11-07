@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Cars - Car Management System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Cars</h2>
+    <a href="{{ url_for('cars.create_car') }}" class="btn btn-primary">Add New Car</a>
+</div>
+
+<!-- Search form -->
+<form method="GET" action="{{ url_for('cars.list_cars') }}" class="search-form">
+    <input type="text" name="search" placeholder="Search by make or model..." value="{{ search_term }}" class="search-input">
+    <button type="submit" class="btn btn-secondary">Search</button>
+    {% if search_term %}
+        <a href="{{ url_for('cars.list_cars') }}" class="btn btn-link">Clear</a>
+    {% endif %}
+</form>
+
+{% if cars %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Make</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Color</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for car in cars %}
+            <tr>
+                <td>{{ car['car_id'] }}</td>
+                <td>{{ car['make'] }}</td>
+                <td>{{ car['model'] }}</td>
+                <td>{{ car['year'] }}</td>
+                <td>{{ car['color'] or '-' }}</td>
+                <td>${{ "%.2f"|format(car['price']) if car['price'] else '-' }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('cars.detail_car', car_id=car['car_id']) }}" class="btn btn-sm btn-view">View</a>
+                    <a href="{{ url_for('cars.edit_car', car_id=car['car_id']) }}" class="btn btn-sm btn-edit">Edit</a>
+                    <a href="{{ url_for('cars.delete_car', car_id=car['car_id']) }}" class="btn btn-sm btn-delete">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p class="no-data">No cars found{% if search_term %} matching "{{ search_term }}"{% endif %}.</p>
+{% endif %}
+{% endblock %}
+

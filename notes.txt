@@ -1,0 +1,12 @@
+Server-Side Validation: Manufacturer Name Uniqueness
+
+The application enforces case-insensitive uniqueness on the Manufacturers.name field. This validation prevents duplicate manufacturer entries that differ only by case (e.g., "Toyota" vs "TOYOTA") or have minor variations, ensuring data integrity and preventing confusion in the database.
+
+The validation is implemented in validate_manufacturer_name() which:
+1. Converts the input name to lowercase for comparison
+2. Queries existing manufacturers using LOWER(name) = ? with parameterized SQL
+3. Excludes the current record when editing (via exclude_id parameter)
+4. Returns a user-friendly error message if a duplicate is found
+
+This validation is necessary because the database schema does not include a UNIQUE constraint on the name column, so the application must enforce this business rule at the application layer. Without this validation, users could accidentally create duplicate manufacturers, leading to data quality issues and potential confusion when displaying or querying manufacturer information.
+

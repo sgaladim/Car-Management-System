@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Car Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <h1>Car Management System</h1>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('cars.list_cars') }}">Cars</a></li>
+                <li><a href="{{ url_for('manufacturers.list_manufacturers') }}">Manufacturers</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        {% include '_flash.html' %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
+

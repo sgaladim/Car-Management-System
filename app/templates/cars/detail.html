@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Car Details - Car Management System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Car Details</h2>
+    <div class="header-actions">
+        <a href="{{ url_for('cars.edit_car', car_id=car['car_id']) }}" class="btn btn-edit">Edit</a>
+        <a href="{{ url_for('cars.delete_car', car_id=car['car_id']) }}" class="btn btn-delete">Delete</a>
+        <a href="{{ url_for('cars.list_cars') }}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+
+<div class="detail-card">
+    <dl class="detail-list">
+        <dt>ID</dt>
+        <dd>{{ car['car_id'] }}</dd>
+        
+        <dt>Make</dt>
+        <dd>{{ car['make'] }}</dd>
+        
+        <dt>Model</dt>
+        <dd>{{ car['model'] }}</dd>
+        
+        <dt>Year</dt>
+        <dd>{{ car['year'] }}</dd>
+        
+        <dt>Color</dt>
+        <dd>{{ car['color'] or '-' }}</dd>
+        
+        <dt>Price</dt>
+        <dd>${{ "%.2f"|format(car['price']) if car['price'] else '-' }}</dd>
+    </dl>
+</div>
+{% endblock %}
+
